@@ -1,0 +1,57 @@
+{
+  "name": "au-construction-ai-estimator",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT CLI and ES module for Australian Construction, Civil & Trades AI tender, quoting, 46-week estimator hours, 2% supplier price-drift margin-leakage exposure, gross-margin floor quarantine, ATO Modulus-89 subcontractor ABN/licence compliance gates, 7-control CSV registers, and the 14 December 2026 59-site Australian study.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "au-construction-ai-estimator": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "australia",
+    "construction-ai",
+    "trades-ai",
+    "estimating",
+    "quoting",
+    "simpro",
+    "procore",
+    "buildxact",
+    "xero",
+    "abn-validator",
+    "margin-control",
+    "qbcc",
+    "sopa",
+    "subcontractor-compliance",
+    "cli"
+  ],
+  "author": "The AI Consultancy Australia <https://theaiconsultancy.com.au/>",
+  "license": "MIT",
+  "homepage": "https://theaiconsultancy.com.au/construction-trades-ai-quoting-benchmark-australia/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremy665/au-construction-ai-estimator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jeremy665/au-construction-ai-estimator/issues"
+  }
+}

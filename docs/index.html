@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>au-construction-ai-estimator: Australian Construction, Civil &amp; Trades AI Quoting, Margin-Drift &amp; Subcontractor Gate</title>
+<meta name="description" content="Zero-dependency MIT CLI and ES module for Australian Construction, Civil and Trades AI tender, quoting, 46-week estimator hours, 2% supplier price-drift margin-leakage exposure, gross-margin floor quarantine, ATO Modulus-89 subcontractor ABN/licence gates, and the 14 December 2026 59-site Australian study.">
+<link rel="canonical" href="https://jeremy665.github.io/au-construction-ai-estimator/">
+<style>
+  :root{--bg:#F7F5F0;--card:#FFF;--ink:#131615;--muted:#4B524F;--accent:#0F4C3A;--warn:#B44C1E;--info:#1D4ED8;--line:#DDD7CA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 22px 68px}
+  .kicker{font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+  h1{margin:0 0 14px;font-size:32px;line-height:1.15;letter-spacing:-0.02em}
+  .lead{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:76ch}
+  .card{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:22px 24px;margin-bottom:20px}
+  h2{margin:0 0 12px;font-size:20px}
+  pre{background:#181C1A;color:#F3F5F4;padding:14px 16px;border-radius:6px;overflow:auto;font:13.5px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+  a{color:var(--accent);font-weight:600}
+  ul{margin:0;padding-left:20px;display:grid;gap:8px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+  th{font:600 11.5px/1.3 ui-monospace,monospace;text-transform:uppercase;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  label{display:block;font:600 12px/1.3 ui-monospace,monospace;color:var(--muted);margin-bottom:4px}
+  input,select{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:4px;font:14px/1.35 system-ui,sans-serif;background:#FFF}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin:10px 0 14px}
+  .checks label{display:flex;align-items:flex-start;gap:8px;font:13.5px/1.4 system-ui,sans-serif;color:var(--ink);margin:0;cursor:pointer}
+  .checks input{width:auto;margin-top:3px}
+  .out{background:#F2EFE8;border-left:4px solid var(--accent);padding:12px 14px;border-radius:4px;font:14px/1.5 ui-monospace,monospace;margin-bottom:12px}
+  .out.high{border-left-color:var(--warn);background:#FDF3EE}
+  .out.native{border-left-color:var(--info);background:#EFF6FF}
+  .draft{background:#FAF9F6;border:1px solid var(--line);padding:12px 14px;border-radius:4px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap}
+  .tbl-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">MIT OPEN SOURCE · ZERO RUNTIME DEPENDENCIES · SIMPRO · PROCORE · BUILDXACT · XERO</p>
+  <h1>au-construction-ai-estimator</h1>
+  <p class="lead">Zero-dependency CLI and ES module for deterministic Australian Construction, Civil, and Trades AI quoting readiness, <strong>46-week estimator hours</strong>, <strong>2% supplier price-drift margin-leakage exposure</strong>, gross-margin floor quarantine, and <strong>ATO Modulus-89 subcontractor ABN/licence gates</strong>, paired with the 59-site 14 December 2026 study published at <a href="https://theaiconsultancy.com.au/construction-trades-ai-quoting-benchmark-australia/" target="_blank" rel="noopener noreferrer">theaiconsultancy.com.au</a>.</p>
+
+  <section class="card">
+    <h2>Live browser quick checker: AU trade margin-drift &amp; estimator-gate readiness</h2>
+    <div class="grid">
+      <div>
+        <label for="segment">Australian Trade / Construction Segment</label>
+        <select id="segment">
+          <option value="commercial_electrical">Commercial Electrical, Fire &amp; Mechanical</option>
+          <option value="civil_mining_subbie">Civil, Earthworks &amp; Mining Subcontractor</option>
+          <option value="residential_builder">Residential &amp; Custom Home Builder</option>
+          <option value="plumbing_hvac_multi">Multi-Branch Plumbing, HVAC &amp; Service Trades</option>
+          <option value="small_4van_trade">Small 1-6 Van Trade Team (Off-the-Shelf First)</option>
+        </select>
+      </div>
+      <div>
+        <label for="stack">Core Job / ERP Software Stack</label>
+        <select id="stack">
+          <option value="simpro">Simpro</option>
+          <option value="procore_xero">Procore + Xero</option>
+          <option value="buildxact_cubit">Buildxact / Cubit</option>
+          <option value="aroflo_tradify_fergus">AroFlo / Tradify / Fergus</option>
+          <option value="spreadsheets_email">Spreadsheets &amp; Email PDFs</option>
+        </select>
+      </div>
+      <div>
+        <label for="volume">Monthly RFQs &amp; Supplier Dockets</label>
+        <input id="volume" type="number" min="10" max="2000" value="140">
+      </div>
+      <div>
+        <label for="avgQuote">Average Quote / Tender Value (AUD)</label>
+        <input id="avgQuote" type="number" min="500" max="2500000" step="500" value="28500">
+      </div>
+      <div>
+        <label for="targetMargin">Target Gross Margin (%)</label>
+        <input id="targetMargin" type="number" min="5" max="65" step="0.5" value="24">
+      </div>
+      <div>
+        <label for="floorVar">Quarantine Variance Limit (+/-%)</label>
+        <input id="floorVar" type="number" min="0.5" max="10" step="0.5" value="2">
+      </div>
+    </div>
+    <div class="checks" id="controls">
+      <label><input type="checkbox" id="c-price" checked> Live supplier price-book sync (wholesaler feeds &amp; timber/concrete rates checked before pricing)</label>
+      <label><input type="checkbox" id="c-signoff" checked> Mandatory senior estimator click-to-approve gate before any quote or tender is issued</label>
+      <label><input type="checkbox" id="c-subbie" checked> Automated subcontractor ABN (Mod-89), QBCC/state licence, WHS/SWMS, VOC &amp; insurance expiry gate</label>
+      <label><input type="checkbox" id="c-var" checked> Signed site variation, dayworks &amp; Security of Payment retention ledger tracking</label>
+      <label><input type="checkbox" id="c-hist" checked> 50-historical-quote accuracy &amp; margin-variance sandbox test before live cutover</label>
+    </div>
+    <div id="verdict-out" class="out">SAFE PILOT WITH ESTIMATOR GATE</div>
+    <div id="detail-out" class="draft"></div>
+    <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">For full Construction AI Quoting Guardrail Specs, 7-control Estimator Checklists (CT-01 to CT-07), and all 59 audited Australian platforms, contractors, and suppliers, open <a href="https://theaiconsultancy.com.au/construction-trades-ai-quoting-benchmark-australia/" target="_blank" rel="noopener noreferrer">the full Australian Construction &amp; Trades AI Quoting Benchmark</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Live deterministic subcontractor ABN (ATO Modulus-89) &amp; margin-floor gate</h2>
+    <div class="grid">
+      <div>
+        <label for="abn-in">Subcontractor 11-Digit ABN</label>
+        <input id="abn-in" type="text" value="51 824 753 556">
+      </div>
+      <div>
+        <label for="q-ex">Quote Subtotal ex-GST (AUD)</label>
+        <input id="q-ex" type="number" min="1" step="100" value="28500">
+      </div>
+      <div>
+        <label for="q-cost">Direct Cost ex-GST (AUD)</label>
+        <input id="q-cost" type="number" min="0" step="100" value="22600">
+      </div>
+    </div>
+    <div id="gate-out" class="draft"></div>
+  </section>
+
+  <section class="card">
+    <h2>Run immediately with npx</h2>
+    <pre>npx au-construction-ai-estimator --preset qld_electrical_simpro
+npx au-construction-ai-estimator --preset wa_civil_procore_xero --spec &gt; quoting-guardrails.txt
+npx au-construction-ai-estimator --preset qld_electrical_simpro --csv &gt; estimator-controls.csv
+npx au-construction-ai-estimator --check-abn "51 824 753 556"
+npx au-construction-ai-estimator --check-margin --quote 28500 --cost 22600 --target-margin 24 --floor-variance 2
+npx au-construction-ai-estimator --study --json</pre>
+    <p>CLI exits with status code <code>2</code> on <strong>HIGH MARGIN-LEAK RISK</strong>, margin-floor quarantine, or subcontractor compliance block, making it drop-in ready for estimating and procurement CI gates.</p>
+  </section>
+
+  <section class="card">
+    <h2>14 December 2026 Australian Construction &amp; Trades Study (59 readable sites)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Segment</th><th>Readable</th><th>AI / Auto</th><th>ERP Sync</th><th>Margin / Var</th><th>AU Subbie / SWMS</th><th>Human Sign-Off</th><th>AU Host / ISO</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Trade Job-Management &amp; Estimating Software</td><td>13</td><td>62%</td><td>69%</td><td>69%</td><td>46%</td><td>23%</td><td>8%</td></tr>
+          <tr><td>Construction Tech, Tenders &amp; Compliance</td><td>15</td><td>80%</td><td>40%</td><td>67%</td><td>27%</td><td>20%</td><td>20%</td></tr>
+          <tr><td>AU Commercial &amp; Civil Contractors</td><td>22</td><td>5%</td><td>0%</td><td>0%</td><td>9%</td><td>0%</td><td>0%</td></tr>
+          <tr><td>AU Trade Supply, Plant Hire &amp; Materials</td><td>9</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+          <tr><td><strong>Software Tier Subtotal (28 platforms)</strong></td><td><strong>28</strong></td><td><strong>71%</strong></td><td><strong>54%</strong></td><td><strong>68%</strong></td><td><strong>36%</strong></td><td><strong>21%</strong></td><td><strong>14%</strong></td></tr>
+          <tr><td><strong>Combined Sample (73 checked)</strong></td><td><strong>59</strong></td><td><strong>36%</strong></td><td><strong>25%</strong></td><td><strong>32%</strong></td><td><strong>20%</strong></td><td><strong>10%</strong></td><td><strong>7%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Links and Mirrors</h2>
+    <ul>
+      <li>Full interactive benchmark &amp; 14 Dec 2026 59-site study: <a href="https://theaiconsultancy.com.au/construction-trades-ai-quoting-benchmark-australia/" target="_blank" rel="noopener noreferrer">Australian Construction, Civil &amp; Trades AI Quoting Benchmark</a></li>
+      <li>Brisbane &amp; Queensland Construction, Trades &amp; Resources AI Consulting: <a href="https://theaiconsultancy.com.au/ai-consulting-brisbane/" target="_blank" rel="noopener noreferrer">AI Consulting Brisbane &amp; Queensland</a></li>
+      <li>Perth &amp; Western Australia Civil, Mining &amp; Subcontractor AI Consulting: <a href="https://theaiconsultancy.com.au/ai-consulting-perth/" target="_blank" rel="noopener noreferrer">AI Consulting Perth &amp; Western Australia</a></li>
+      <li>Australian Xero &amp; ERP AI Integration Guardrails: <a href="https://theaiconsultancy.com.au/xero-erp-ai-integration-australia/" target="_blank" rel="noopener noreferrer">Xero &amp; ERP AI Integration Australia</a></li>
+      <li>Publisher &amp; Australian AI Consultancy hub: <a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">theaiconsultancy.com.au</a></li>
+      <li>npm package &amp; CDN mirrors: <a href="https://www.npmjs.com/package/au-construction-ai-estimator" target="_blank" rel="noopener noreferrer">npmjs.com/package/au-construction-ai-estimator</a> | <a href="https://www.jsdelivr.com/package/npm/au-construction-ai-estimator" target="_blank" rel="noopener noreferrer">jsDelivr</a> | <a href="https://unpkg.com/au-construction-ai-estimator/" target="_blank" rel="noopener noreferrer">unpkg</a> | <a href="https://security.snyk.io/package/npm/au-construction-ai-estimator" target="_blank" rel="noopener noreferrer">Snyk</a> | <a href="https://deps.dev/npm/au-construction-ai-estimator" target="_blank" rel="noopener noreferrer">deps.dev</a></li>
+      <li>GitHub repository &amp; companion open-source releases: <a href="https://github.com/jeremy665/au-construction-ai-estimator" target="_blank" rel="noopener noreferrer">github.com/jeremy665/au-construction-ai-estimator</a> | <a href="https://jeremy665.github.io/au-legal-accounting-ai-audit/" target="_blank" rel="noopener noreferrer">au-legal-accounting-ai-audit</a> | <a href="https://jeremy665.github.io/au-health-ndis-ai-privacy/" target="_blank" rel="noopener noreferrer">au-health-ndis-ai-privacy</a> | <a href="https://jeremy665.github.io/au-app-adm-checker/" target="_blank" rel="noopener noreferrer">au-app-adm-checker</a> | <a href="https://jeremy665.github.io/au-ai-agency-tco/" target="_blank" rel="noopener noreferrer">au-ai-agency-tco</a> | <a href="https://jeremy665.github.io/au-gst-invoice-validator/" target="_blank" rel="noopener noreferrer">au-gst-invoice-validator</a> | <a href="https://jeremy665.github.io/au-smb-ai-automation-benchmark-2026/" target="_blank" rel="noopener noreferrer">AU SMB AI Benchmark 2026</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var SEG={
+    commercial_electrical:{label:'Commercial Electrical, Fire & Mechanical',mins:22,win:0.25},
+    civil_mining_subbie:{label:'Civil, Earthworks & Mining Subcontractor',mins:34,win:0.20},
+    residential_builder:{label:'Residential & Custom Home Builder',mins:28,win:0.22},
+    plumbing_hvac_multi:{label:'Multi-Branch Plumbing, HVAC & Service Trades',mins:15,win:0.38},
+    small_4van_trade:{label:'Small 1-6 Van Trade Team (Off-the-Shelf First)',mins:12,win:0.45}
+  };
+  var STACK={
+    simpro:{label:'Simpro',cap:0.55},
+    procore_xero:{label:'Procore + Xero',cap:0.55},
+    buildxact_cubit:{label:'Buildxact / Cubit',cap:0.52},
+    aroflo_tradify_fergus:{label:'AroFlo / Tradify / Fergus',cap:0.55},
+    spreadsheets_email:{label:'Spreadsheets & Email PDFs',cap:0.40}
+  };
+  function clamp(v,min,max,fb){var n=Number(v);return isFinite(n)?Math.max(min,Math.min(max,n)):fb;}
+  function fmtAud(n){return 'A$'+Math.round(n).toLocaleString('en-AU');}
+  function checkAbn(raw){
+    var d=String(raw||'').replace(/\D/g,'');
+    if(d.length!==11) return {valid:false,msg:'Expected 11 digits (found '+d.length+')'};
+    var w=[10,1,3,5,7,9,11,13,15,17,19];
+    var sum=0;
+    for(var i=0;i<11;i++){var n=Number(d[i])-(i===0?1:0); sum+=n*w[i];}
+    var rem=sum%89;
+    return {valid:rem===0,formatted:d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5,8)+' '+d.slice(8,11),msg:rem===0?'VALID ATO Modulus-89 checksum':'FAILED ATO Modulus-89 checksum (remainder '+rem+')'};
+  }
+  function runCheck(){
+    var segId=el('segment').value;
+    var stackId=el('stack').value;
+    var seg=SEG[segId]||SEG.commercial_electrical;
+    var st=STACK[stackId]||STACK.simpro;
+    var vol=Math.round(clamp(el('volume').value,10,2000,140));
+    var avg=Math.round(clamp(el('avgQuote').value,500,2500000,28500));
+    var tm=Math.round(clamp(el('targetMargin').value,5,65,24)*10)/10;
+    var fv=Math.round(clamp(el('floorVar').value,0.5,10,2)*10)/10;
+    var c={
+      price:el('c-price').checked,
+      signoff:el('c-signoff').checked,
+      subbie:el('c-subbie').checked,
+      varLedg:el('c-var').checked,
+      hist:el('c-hist').checked
+    };
+    var passed=(c.price?1:0)+(c.signoff?1:0)+(c.subbie?1:0)+(c.varLedg?1:0)+(c.hist?1:0);
+    var weekly=vol/4.3333;
+    var hrs=Math.round(((weekly*seg.mins)/60)*st.cap*46);
+    var annualWon=weekly*46*avg*seg.win;
+    var drift=Math.round(annualWon*Math.max(0.1,1-tm/100)*0.02);
+    var thresh=Math.round(avg*(fv/100));
+    var isNative=segId==='small_4van_trade'||(vol<=35&&avg<=5000&&hrs<90);
+
+    var gaps=[];
+    if(!c.signoff) gaps.push('Missing mandatory senior estimator click-to-approve gate before quote or tender release.');
+    if(!c.price) gaps.push('Stale supplier pricing risk: uncaught 2% drift exposes ~'+fmtAud(drift)+'/yr in direct margin leakage.');
+    if(stackId==='spreadsheets_email'&&!isNative) gaps.push('Disconnected spreadsheets/email PDFs lack a master cost-code ledger.');
+    if(!c.subbie) gaps.push('Missing automated subcontractor ABN (Mod-89), QBCC/state licence, SWMS, VOC & insurance expiry gate.');
+    if(!c.varLedg) gaps.push('Missing signed variation, dayworks & Security of Payment retention ledger tracking.');
+    if(!c.hist) gaps.push('Run a 50-historical-quote sandbox test verifying variance stays within +/-'+fv+'% ('+fmtAud(thresh)+'/quote).');
+
+    var sev='safe', verdict='SAFE PILOT WITH ESTIMATOR GATE';
+    if(isNative){sev='native'; verdict='USE NATIVE TRADE SAAS FIRST';}
+    else if(!c.signoff||!c.price||stackId==='spreadsheets_email'||passed<4){sev='high'; verdict='HIGH MARGIN-LEAK RISK';}
+
+    var out=el('verdict-out');
+    out.className='out'+(sev==='high'?' high':sev==='native'?' native':'');
+    out.textContent='['+verdict+'] Controls: '+passed+'/5 | Estimator Hrs: '+hrs+' hrs/yr (46 AU wks) | 2% Price-Drift Risk: '+fmtAud(drift)+'/yr';
+    el('detail-out').textContent='Target GM: '+tm+'% | Margin Floor: '+(tm-fv).toFixed(1)+'% (+/-'+fv+'% = '+fmtAud(thresh)+'/quote)\nStack: '+st.label+' | Segment: '+seg.label+'\n\n'+(isNative?'Adopt native AroFlo, Tradify, Fergus, or Ascora with Xero sync and SWMS templates before funding custom AI.':(gaps.length?'Open Gaps To Close Before Go-Live:\n- '+gaps.join('\n- '):'All 5 construction guardrails confirmed. Ready for a bounded 6-week Draft-only pilot with 50-historical-quote staging QA.'))+'\n\nOperational engineering helper only, not formal legal, QBCC, or quantity surveying advice.';
+    runGate();
+  }
+  function runGate(){
+    var abn=checkAbn(el('abn-in').value);
+    var q=clamp(el('q-ex').value,1,50000000,28500);
+    var cost=clamp(el('q-cost').value,0,50000000,22600);
+    var tm=clamp(el('targetMargin').value,5,65,24);
+    var fv=clamp(el('floorVar').value,0.5,10,2);
+    var gp=q-cost;
+    var gm=(gp/q)*100;
+    var floor=tm-fv;
+    var quar=gm<floor||gp<=0;
+    var gst=q*0.1;
+    el('gate-out').textContent='Subcontractor ABN: '+(abn.valid?abn.formatted+' ('+abn.msg+')':abn.msg)+'\nMargin-Floor Gate: '+(quar?'QUARANTINE_SENIOR_ESTIMATOR':'DRAFT_READY_FOR_SIGN_OFF')+' | Actual GM: '+gm.toFixed(2)+'% vs Floor '+floor.toFixed(1)+'%\nDeterministic Totals: Ex-GST A$'+q.toFixed(2)+' | 10% AU GST A$'+gst.toFixed(2)+' | Inc-GST A$'+(q+gst).toFixed(2)+' | Gross Profit A$'+gp.toFixed(2);
+  }
+  ['segment','stack','volume','avgQuote','targetMargin','floorVar','c-price','c-signoff','c-subbie','c-var','c-hist'].forEach(function(id){
+    el(id).addEventListener('change',runCheck);
+    el(id).addEventListener('input',runCheck);
+  });
+  ['abn-in','q-ex','q-cost'].forEach(function(id){
+    el(id).addEventListener('input',runGate);
+  });
+  runCheck();
+})();
+</script>
+</body>
+</html>
