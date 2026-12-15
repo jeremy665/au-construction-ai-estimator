@@ -1,6 +1,6 @@
 {
   "name": "au-construction-ai-estimator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency MIT CLI and ES module for Australian Construction, Civil & Trades AI tender, quoting, 46-week estimator hours, 2% supplier price-drift margin-leakage exposure, gross-margin floor quarantine, ATO Modulus-89 subcontractor ABN/licence compliance gates, 7-control CSV registers, and the 14 December 2026 59-site Australian study.",
   "type": "module",
   "main": "./src/index.js",

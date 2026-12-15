@@ -68,7 +68,7 @@ Options:
     --insurance-expiry <iso> Public liability / workers comp expiry YYYY-MM-DD
     --swms-signed          Site SWMS / WHS induction signed
     --voc-valid            VOC / high-risk plant tickets verified
-    --as-of <iso>          Reference date YYYY-MM-DD (default: 2026-12-14)
+    --as-of <iso>          Reference date YYYY-MM-DD (default: current UTC date)
   --study                  Print the 14 Dec 2026 59-site AU Construction & Trades study
   --json                   Output structured JSON for CI or estimator workflows
   --version                Print package version
@@ -78,7 +78,7 @@ Options:
 }
 
 if (hasFlag('version') || hasFlag('v')) {
-  console.log('1.0.0');
+  console.log('1.0.1');
   process.exit(0);
 }
 
@@ -117,13 +117,14 @@ if (hasFlag('check-margin')) {
 }
 
 if (hasFlag('check-subbie')) {
+  const asOfFlag = getFlag('as-of');
   const res = checkSubcontractorGate({
     abn: getFlag('abn', ''),
     licenceExpiry: getFlag('licence-expiry', ''),
     insuranceExpiry: getFlag('insurance-expiry', ''),
     swmsSigned: hasFlag('swms-signed'),
     vocValid: hasFlag('voc-valid'),
-    asOfDate: typeof getFlag('as-of') === 'string' ? getFlag('as-of') : '2026-12-14',
+    asOfDate: typeof asOfFlag === 'string' && asOfFlag.trim() ? asOfFlag.trim() : undefined,
   });
   if (asJson) {
     console.log(JSON.stringify(res, null, 2));

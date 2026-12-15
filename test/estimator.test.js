@@ -135,6 +135,29 @@ test('validateAuAbnMod89, evaluateMarginFloorGate, and checkSubcontractorGate en
   assert.equal(subBlock.passed, false);
   assert.equal(subBlock.action, 'BLOCK_PO_RELEASE');
   assert.equal(subBlock.blocks.length, 3);
+
+  // Default asOfDate uses current UTC date (never hardcoded 2026-12-14), while preserving explicit asOfDate override
+  const defaultTodayExpired = checkSubcontractorGate({
+    abn: '51 824 753 556',
+    licenceExpiry: '2026-12-14',
+    insuranceExpiry: '2027-06-30',
+    swmsSigned: true,
+    vocValid: true,
+  });
+  assert.equal(defaultTodayExpired.passed, false);
+  assert.equal(defaultTodayExpired.action, 'BLOCK_PO_RELEASE');
+  assert.equal(defaultTodayExpired.licenceCurrent, false);
+
+  const explicitAsOfSameDay = checkSubcontractorGate({
+    abn: '51 824 753 556',
+    licenceExpiry: '2026-12-14',
+    insuranceExpiry: '2027-06-30',
+    swmsSigned: true,
+    vocValid: true,
+    asOfDate: '2026-12-14',
+  });
+  assert.equal(explicitAsOfSameDay.passed, true);
+  assert.equal(explicitAsOfSameDay.action, 'APPROVE_PO_RELEASE');
 });
 
 test('helper exports and 59-site Dec 2026 study totals are internally consistent', () => {
@@ -166,7 +189,7 @@ test('helper exports and 59-site Dec 2026 study totals are internally consistent
 
 test('CLI supports --version, --study --json, --preset, --spec, --csv, --check-abn, --check-margin, --check-subbie and exit code 2 on high risk', () => {
   const ver = execFileSync(process.execPath, [CLI, '--version'], { encoding: 'utf8' }).trim();
-  assert.equal(ver, '1.0.0');
+  assert.equal(ver, '1.0.1');
 
   const studyJson = JSON.parse(execFileSync(process.execPath, [CLI, '--study', '--json'], { encoding: 'utf8' }));
   assert.equal(studyJson.readableSites, 59);
@@ -197,6 +220,14 @@ test('CLI supports --version, --study --json, --preset, --spec, --csv, --check-a
   const subbieBlock = spawnSync(process.execPath, [CLI, '--check-subbie', '--abn', '51 824 753 557', '--json'], { encoding: 'utf8' });
   assert.equal(subbieBlock.status, 2);
   assert.equal(JSON.parse(subbieBlock.stdout).passed, false);
+
+  const subbieDefaultExpired = spawnSync(process.execPath, [CLI, '--check-subbie', '--abn', '51 824 753 556', '--licence-expiry', '2026-12-14', '--insurance-expiry', '2027-06-30', '--swms-signed', '--voc-valid', '--json'], { encoding: 'utf8' });
+  assert.equal(subbieDefaultExpired.status, 2);
+  assert.equal(JSON.parse(subbieDefaultExpired.stdout).passed, false);
+
+  const subbieAsOfOverride = spawnSync(process.execPath, [CLI, '--check-subbie', '--abn', '51 824 753 556', '--licence-expiry', '2026-12-14', '--insurance-expiry', '2027-06-30', '--swms-signed', '--voc-valid', '--as-of', '2026-12-14', '--json'], { encoding: 'utf8' });
+  assert.equal(subbieAsOfOverride.status, 0);
+  assert.equal(JSON.parse(subbieAsOfOverride.stdout).passed, true);
 
   const highRiskRun = spawnSync(process.execPath, [CLI, '--preset', 'vic_builder_buildxact', '--json'], { encoding: 'utf8' });
   assert.equal(highRiskRun.status, 2);

@@ -378,8 +378,11 @@ export function evaluateMarginFloorGate(raw = {}) {
  */
 export function checkSubcontractorGate(raw = {}) {
   const abnCheck = validateAuAbnMod89(raw.abn);
-  const asOf = raw.asOfDate ? new Date(String(raw.asOfDate)) : new Date('2026-12-14T00:00:00Z');
-  const asOfMs = Number.isNaN(asOf.getTime()) ? Date.parse('2026-12-14T00:00:00Z') : asOf.getTime();
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const hasExplicitAsOf = typeof raw.asOfDate === 'string' && raw.asOfDate.trim().length > 0;
+  const effectiveAsOfIso = hasExplicitAsOf ? raw.asOfDate.trim() : todayIso;
+  const asOf = new Date(effectiveAsOfIso.length === 10 ? `${effectiveAsOfIso}T00:00:00Z` : effectiveAsOfIso);
+  const asOfMs = Number.isNaN(asOf.getTime()) ? Date.parse(`${todayIso}T00:00:00Z`) : asOf.getTime();
   const blocks = [];
 
   if (!abnCheck.valid) {
